@@ -86,7 +86,9 @@ disabled
 
 sudo fdtput --type s /boot/bcm2708-rpi-b.dtb /onewire status "okay"
 
-ls /sys/bus/w1/devices/
+sudo shutdown -r now
+
+ls -l /sys/bus/w1/devices/
 w1_bus_master1
 ```
 
