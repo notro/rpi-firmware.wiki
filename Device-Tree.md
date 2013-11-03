@@ -78,7 +78,7 @@ ls /dev/i2c*
 #### Enable onewire
 
 ```text
-ls /sys/bus/w1/devices/
+ls -l /sys/bus/w1/devices/
 total 0
 
 fdtget /boot/bcm2708-rpi-b.dtb /onewire status
