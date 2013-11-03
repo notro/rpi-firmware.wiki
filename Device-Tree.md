@@ -142,6 +142,8 @@ sudo fdtput -t s /boot/bcm2708-rpi-b.dtb /display status "disabled"
 fdtget /boot/bcm2708-rpi-b.dtb /display status
 disabled
 
+sudo shutdown -r now
+
 ls /dev/fb*
 ls: cannot access /dev/fb*: No such file or directory
 ```
