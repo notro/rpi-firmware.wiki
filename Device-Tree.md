@@ -8,6 +8,7 @@ Some notes about changing Device Tree properties.
 ```text
 sudo apt-get install flex bison
 git clone http://git.jdl.com/software/dtc.git
+cd dtc
 make
 
 # make install, puts the files in ~/, instead we do:
