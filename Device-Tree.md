@@ -149,3 +149,25 @@ ls /dev/fb*
 ls: cannot access /dev/fb*: No such file or directory
 ```
 
+### /proc/device-tree
+```text
+ls -l /proc/device-tree/
+total 0
+-r--r--r--  1 root root  4 Nov  4 15:21 #address-cells
+dr-xr-xr-x  2 root root  0 Nov  4 15:21 aliases
+dr-xr-xr-x 23 root root  0 Nov  4 15:21 axi
+dr-xr-xr-x  2 root root  0 Nov  4 15:21 chosen
+dr-xr-xr-x  5 root root  0 Nov  4 15:21 clocks
+-r--r--r--  1 root root 13 Nov  4 15:21 compatible
+dr-xr-xr-x  2 root root  0 Nov  4 15:21 display
+dr-xr-xr-x  3 root root  0 Nov  4 15:21 gpio_keys
+dr-xr-xr-x  3 root root  0 Nov  4 15:21 gpio_keys_polled
+-r--r--r--  1 root root  4 Nov  4 15:21 interrupt-parent
+dr-xr-xr-x  3 root root  0 Nov  4 15:21 leds
+dr-xr-xr-x  2 root root  0 Nov  4 15:21 memory
+-r--r--r--  1 root root 21 Nov  4 15:21 model
+-r--r--r--  1 root root  1 Nov  4 15:21 name
+dr-xr-xr-x  2 root root  0 Nov  4 15:21 onewire
+-r--r--r--  1 root root  4 Nov  4 15:21 #size-cells
+dr-xr-xr-x  2 root root  0 Nov  4 15:21 system
+```
