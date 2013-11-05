@@ -171,3 +171,14 @@ dr-xr-xr-x  2 root root  0 Nov  4 15:21 onewire
 -r--r--r--  1 root root  4 Nov  4 15:21 #size-cells
 dr-xr-xr-x  2 root root  0 Nov  4 15:21 system
 ```
+
+### Dynamic debug
+
+https://www.kernel.org/doc/Documentation/dynamic-debug-howto.txt
+```text
+sudo mount -t debugfs none /sys/kernel/debug/
+sudo chmod 777 /sys/kernel/debug/
+
+grep pinctrl /sys/kernel/debug/dynamic_debug/control
+...
+```
