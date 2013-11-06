@@ -113,25 +113,6 @@ dmesg | grep ADS7846
 
 
 
-#### bootargs
-
-```text
-cat /proc/cmdline
-debug dwc_otg.lpm_enable=0 console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait
-
-fdtget /boot/bcm2708-rpi-b.dtb /chosen bootargs
-debug dwc_otg.lpm_enable=0 console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait
-
-sudo fdtput --type s /boot/bcm2708-rpi-b.dtb /chosen bootargs "dwc_otg.lpm_enable=0 console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait"
-
-sudo shutdown -r now
-
-cat /proc/cmdline
-dwc_otg.lpm_enable=0 console=ttyAMA0,115200 kgdboc=ttyAMA0,115200 console=tty1 root=/dev/mmcblk0p2 rootfstype=ext4 elevator=deadline rootwait
-```
-
-
-
 #### Disable display
 
 ```text
@@ -148,6 +129,12 @@ sudo shutdown -r now
 ls /dev/fb*
 ls: cannot access /dev/fb*: No such file or directory
 ```
+
+#### bootargs
+
+/chosen/bootargs is filled in by the firmware with the contents from /boot/cmdline.txt
+
+
 
 ### /proc/device-tree
 ```text
