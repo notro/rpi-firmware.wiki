@@ -182,3 +182,8 @@ sudo chmod 777 /sys/kernel/debug/
 grep pinctrl /sys/kernel/debug/dynamic_debug/control
 ...
 ```
+
+Adding this to /boot/cmdline.txt, gives some Device Tree related debug output:
+```text
+debug dyndbg="module pinctrl_bcm2708 +p; file drivers/gpio/gpiolib.c +p; file drivers/of/platform.c +p; file kernel/irq/irqdomain.c +p; file kernel/irq/manage.c +p; file kernel/resource.c +p;" 
+```
