@@ -174,3 +174,18 @@ Adding this to /boot/cmdline.txt, gives some Device Tree related debug output:
 ```text
 debug dyndbg="module pinctrl_bcm2708 +p; file drivers/gpio/gpiolib.c +p; file drivers/of/platform.c +p; file kernel/irq/irqdomain.c +p; file kernel/irq/manage.c +p; file kernel/resource.c +p;" 
 ```
+
+### References
+
+* http://www.devicetree.org/Device_Tree_Usage
+* http://elinux.org/Device_Tree
+* http://omappedia.org/wiki/Device_Tree
+* Specification: https://www.power.org/wp-content/uploads/2012/06/Power_ePAPR_APPROVED_v1.1.pdf
+
+Abbreviations
+* DT - Device Tree
+* FDT - Flattended Device Tree: a DT representation used in the dtb blob.
+* .dtb - Device Tree Binary
+* .dts - Device Tree Source
+* .dtsi - Device Tree Source Include
+* dtc - Device Tree Compiler
