@@ -2,7 +2,7 @@ Over and over again, I have to look up the kernel startup process. So I wrote do
 
 I'm interested in [machine_desc](http://lxr.free-electrons.com/source/arch/arm/include/asm/mach/arch.h?v=3.10;a=arm#L23) function calls and initcalls.
 
-[start_kernel()](http://lxr.free-electrons.com/source/init/main.c?v=3.10;a=arm#L471) is the entry point.
+[start_kernel()](http://lxr.free-electrons.com/source/init/main.c?v=3.10;a=arm#L471) is the kernel entry point.
 
 ```text
 start_kernel
