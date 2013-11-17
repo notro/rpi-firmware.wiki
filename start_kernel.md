@@ -1,7 +1,5 @@
 Over and over again, I have to look up the kernel startup process. So I wrote down the parts I'm interested in. Linux 3.10 ARM
 
-I'm interested in [machine_desc](http://lxr.free-electrons.com/source/arch/arm/include/asm/mach/arch.h?v=3.10;a=arm#L23) function calls and initcalls.
-
 [start_kernel()](http://lxr.free-electrons.com/source/init/main.c?v=3.10;a=arm#L471) is the kernel entry point.
 
 ```text
@@ -93,7 +91,7 @@ start_kernel
           `--> run_init_process
 ```
 
-BCM2835 machine description
+BCM2835 machine description ([machine_desc](http://lxr.free-electrons.com/source/arch/arm/include/asm/mach/arch.h?v=3.10;a=arm#L23))
 ```c
 DT_MACHINE_START(BCM2835, "BCM2835")
         .map_io = bcm2835_map_io,
