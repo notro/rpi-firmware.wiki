@@ -1,7 +1,6 @@
-
 Over and over again, I have to look up the kernel startup process. So I wrote down the parts I'm interested in. Linux 3.10 ARM
 
-[machine_desc](http://lxr.free-electrons.com/source/arch/arm/include/asm/mach/arch.h?v=3.10;a=arm#L23) function calls is highlighted.
+[machine_desc](http://lxr.free-electrons.com/source/arch/arm/include/asm/mach/arch.h?v=3.10;a=arm#L23) function calls and initcalls is of special interest.
 
 ```text
 start_kernel
@@ -72,6 +71,21 @@ start_kernel
           |
           `--> run_init_process
 ```
+
+BCM2835 machine description
+```c
+DT_MACHINE_START(BCM2835, "BCM2835")
+        .map_io = bcm2835_map_io,
+        .init_irq = bcm2835_init_irq,
+        .handle_irq = bcm2835_handle_irq,
+        .init_machine = bcm2835_init,
+        .init_time = clocksource_of_init,
+        .restart = bcm2835_restart,
+        .dt_compat = bcm2835_compat
+MACHINE_END
+```
+http://lxr.free-electrons.com/source/arch/arm/mach-bcm2835/bcm2835.c?v=3.10;a=arm#L132
+
 
 Some initcall details
 
