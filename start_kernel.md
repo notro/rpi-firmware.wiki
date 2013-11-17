@@ -107,6 +107,26 @@ MACHINE_END
 ```
 http://lxr.free-electrons.com/source/arch/arm/mach-bcm2835/bcm2835.c?v=3.10;a=arm#L132
 
+Driver probing happens as part of the driver registration
+```text
+XXX_register_driver
+|
+`--> driver_register
+     |
+     `--> bus_add_driver
+          |
+          `--> driver_attach
+               |
+               `--> bus_for_each_dev
+                    |
+                    `--> __driver_attach
+                         |
+                         `--> driver_probe_device
+                              |
+                              `--> really_probe
+                                   |
+                                   `--> drv->probe
+```
 
 Some initcall details
 
