@@ -52,31 +52,43 @@ start_kernel
           |
           |--> kernel_init_freeable
           |    |
-          |    `--> do_basic_setup
-          |         |
-          |         `--> do_initcalls
-          |              :
-          |              :--> early init calls
-          |              :
-          |              :--> core init calls
-          |              :
-          |              :--> post core init calls
-          |              :
-          |              :--> arch init calls
-          |              :    :
-          |              :    `--> customize_machine
-          |              :         |
-          |              :         `--> machine_desc->init_machine
-          |              :
-          |              :--> subsys init calls
-          |              :
-          |              :--> fs init calls
-          |              :
-          |              :--> device init calls
-          |              :    :
-          |              :    `--> module_init() entries
-          |              :
-          |              `--> late init calls
+          |    |--> do_basic_setup
+          |    |    |
+          |    |    `--> do_initcalls
+          |    |         :
+          |    |         :--> early init calls
+          |    |         :
+          |    |         :--> core init calls
+          |    |         :
+          |    |         :--> post core init calls
+          |    |         :
+          |    |         :--> arch init calls
+          |    |         :    :
+          |    |         :    `--> customize_machine
+          |    |         :         |
+          |    |         :         `--> machine_desc->init_machine
+          |    |         :
+          |    |         :--> subsys init calls
+          |    |         :
+          |    |         :--> fs init calls
+          |    |         :
+          |    |         :--> device init calls
+          |    |         :    :
+          |    |         :    `--> module_init() entries
+          |    |         :
+          |    |         `--> late init calls
+          |    |
+          |    |--> prepare_namespace
+          |    |    |
+          |    |    `--> mount_root
+          |    |         |
+          |    |         `--> mount_block_root
+          |    |              |
+          |    |              `--> do_mount_root
+          |    |                   |
+          |    |                   `--> printk(KERN_INFO "VFS: Mounted root (%s filesystem)%s on device %u:%u.\n", ...);
+          |    |
+          |    `--> load_default_modules
           |
           `--> run_init_process
 ```
