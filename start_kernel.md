@@ -38,6 +38,13 @@ start_kernel
 |    `--> machine_desc->init_time
 |
 |--> console_init
+|    |
+|    `--> console_initcall's
+|         :
+|         `--> con_init
+|              |
+|              `--> pr_info("Console: %s %s %dx%d\n", ...);
+|                   Console: colour dummy device 80x30
 |
 `--> rest_init
      |
