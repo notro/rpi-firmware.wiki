@@ -105,7 +105,7 @@ MACHINE_END
 ```
 http://lxr.free-electrons.com/source/arch/arm/mach-bcm2835/bcm2835.c?v=3.10;a=arm#L132
 
-Driver probing happens as part of the driver registration
+Driver probing happens as part of the driver registration (and [device_register](http://lxr.free-electrons.com/source/drivers/base/core.c?v=3.10;a=arm#L1165))
 ```text
 XXX_register_driver
 |
