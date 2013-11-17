@@ -55,11 +55,8 @@ start_kernel
           |    |    `--> do_initcalls
           |    |         :
           |    |         :--> early init calls
-          |    |         :
           |    |         :--> core init calls
-          |    |         :
           |    |         :--> post core init calls
-          |    |         :
           |    |         :--> arch init calls
           |    |         :    :
           |    |         :    `--> customize_machine
@@ -67,12 +64,11 @@ start_kernel
           |    |         :         `--> machine_desc->init_machine
           |    |         :
           |    |         :--> subsys init calls
-          |    |         :
           |    |         :--> fs init calls
-          |    |         :
           |    |         :--> device init calls
           |    |         :    :
           |    |         :    `--> module_init() entries
+          |    |         :         drivers are probed during driver registration
           |    |         :
           |    |         `--> late init calls
           |    |
