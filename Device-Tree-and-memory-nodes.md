@@ -13,7 +13,11 @@ start_kernel
      |         |
      |         `--> early_init_dt_scan_memory  (/memory/reg)
      |              |
-     |              `--> pr_debug("memory scan node %s, reg size %ld, data: %x %x %x %x,\n", ...);
+     |              |--> pr_debug("memory scan node %s, reg size %ld, data: %x %x %x %x,\n", ...);
+     |              |
+     |              +--> early_init_dt_add_memory_arch  (register memory banks)
+     |                   |
+     |                   `--> arm_add_memory
      |
      `--> arm_memblock_init
           |
