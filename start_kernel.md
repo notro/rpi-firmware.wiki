@@ -8,6 +8,8 @@ start_kernel
 |--> setup_arch
 |    |
 |    |--> setup_machine_fdt
+|    |    |
+|    |    `--> pr_info("Machine: %s, model: %s\n", mdesc_best->name, model);
 |    |
 |    |--> arm_memblock_init
 |    |    |
