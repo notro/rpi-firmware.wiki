@@ -17,15 +17,21 @@ start_kernel
      |
      `--> arm_memblock_init
           |
+          |--> memblock_add  (Add memory banks)
+          |
+          |--> memblock_reserve  (Reserve kernel)
+          |    |
+          |    `--> memblock_dbg("memblock_reserve: [%#016llx-%#016llx] %pF\n", ...);
+          |         |
+          |         `--> if('memblock=debug') printk(...);
+          |
           |--> arm_mm_memblock_reserve  (Reserve the page tables)
+          |    |
+          |    `--> memblock_reserve
           |
           |--> arm_dt_memblock_reserve  (Reserve the dtb region and Process the reserve map: /memreserve/)
           |    |
           |    `--> memblock_reserve
-          |         |
-          |         `--> memblock_dbg("memblock_reserve: [%#016llx-%#016llx] %pF\n", ...);
-          |              |
-          |              `--> if('memblock=debug') printk(...);
           |
           |--> mdesc->reserve
           |
