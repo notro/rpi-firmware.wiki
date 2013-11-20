@@ -307,3 +307,6 @@ Links:
 * http://stackoverflow.com/questions/11642330/linux-built-in-driver-load-order
 * http://stackoverflow.com/questions/10368837/how-does-linux-determine-the-order-of-module-init-calls
 * [Init Call Mechanism in the Linux Kernel](http://linuxgazette.net/157/amurray.html)
+* [Linux built-in driver load order](http://stackoverflow.com/questions/11642330/linux-built-in-driver-load-order)
+* [How does Linux determine the order of module init calls?](http://stackoverflow.com/questions/10368837/how-does-linux-determine-the-order-of-module-init-calls)
+* [LINUX: order of statically linked module loading](http://stackoverflow.com/questions/5669647/linux-order-of-statically-linked-module-loading)
