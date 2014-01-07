@@ -14,6 +14,9 @@ make
 # make install, puts the files in ~/, instead we do:
 sudo cp -v libfdt/libfdt*.so /usr/lib/
 sudo cp -v dtc fdtdump fdtget fdtput /usr/bin/
+
+dtc -v
+Version: DTC 1.4.0
 ```
 
 Note:
