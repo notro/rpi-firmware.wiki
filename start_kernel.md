@@ -86,6 +86,14 @@ start_kernel
           |    |
           |    `--> load_default_modules
           |
+          |--> free_initmem
+          |    |
+          |    `--> free_initmem_default
+          |         |
+	  |         `--> free_reserved_areafree_reserved_area
+          |              |
+	  |              `--> printk: Freeing unused kernel memory: xxxK
+          |
           `--> run_init_process
 ```
 
