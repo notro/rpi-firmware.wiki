@@ -25,3 +25,5 @@ Other kernel command line parameters
 
 
 Firmware: https://github.com/notro/rpi-firmware/tree/builtin
+
+![piwik](https://tronnes-org.secure.domeneshop.no/piwik/piwik.php?idsite=5&rec=1&action_name=branch-builtin)
