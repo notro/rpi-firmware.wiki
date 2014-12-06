@@ -14,9 +14,9 @@ $ cat /proc/cmdline | wc -c
 ```
 
 
-The kernel also has two special arguments:
-* bcm2708.nospi - disable loading of the SPI master driver spi-bcm2708. For parallel interface displays.
-* bcm2708.nofb - disable loading of the HDMI/RCA framebuffer, making /dev/fb0 the FBTFT framebuffer.
+~~The kernel also has two special arguments:~~  
+~~* bcm2708.nospi - disable loading of the SPI master driver spi-bcm2708. For parallel interface displays.~~  
+~~* bcm2708.nofb - disable loading of the HDMI/RCA framebuffer, making /dev/fb0 the FBTFT framebuffer.~~
 
 Other kernel command line parameters
 * fbcon=map:10 - Show console on /dev/fb1
