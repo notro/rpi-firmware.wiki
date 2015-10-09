@@ -50,82 +50,6 @@ config UNCOMPRESS_INCLUDE
 Uncompressing Linux... done, booting the kernel.
 ```
 
-**ARCH_BCM2708**
-
-kconfig
-```
-CONFIG_UNCOMPRESS_INCLUDE="mach/uncompress.h"
-```
-
-[arch/arm/mach-bcm2708/include/mach/uncompress.h](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/mach-bcm2708/include/mach/uncompress.h)
-```c
-#include <linux/io.h>
-#include <linux/amba/serial.h>
-#include <mach/hardware.h>
-
-#define UART_BAUD 115200
-
-#define BCM2708_UART_DR   __io(UART0_BASE + UART01x_DR)
-#define BCM2708_UART_FR   __io(UART0_BASE + UART01x_FR)
-#define BCM2708_UART_IBRD __io(UART0_BASE + UART011_IBRD)
-#define BCM2708_UART_FBRD __io(UART0_BASE + UART011_FBRD)
-#define BCM2708_UART_LCRH __io(UART0_BASE + UART011_LCRH)
-#define BCM2708_UART_CR   __io(UART0_BASE + UART011_CR)
-
-/*
- * This does not append a newline
- */
-static inline void putc(int c)
-{
-        while (__raw_readl(BCM2708_UART_FR) & UART01x_FR_TXFF)
-          barrier();
-
-        __raw_writel(c, BCM2708_UART_DR);
-}
-
-static inline void flush(void)
-{
-        int fr;
-
-        do {
-          fr = __raw_readl(BCM2708_UART_FR);
-          barrier();
-        } while ((fr & (UART011_FR_TXFE | UART01x_FR_BUSY)) != UART011_FR_TXFE);
-}
-
-static inline void arch_decomp_setup(void)
-{
-        int temp, div, rem, frac;
-
-        temp = 16 * UART_BAUD;
-        div = UART0_CLOCK / temp;
-        rem = UART0_CLOCK % temp;
-        temp = (8 * rem) / UART_BAUD;
-        frac = (temp >> 1) + (temp & 1);
-
-        /* Make sure the UART is disabled before we start */
-        __raw_writel(0, BCM2708_UART_CR);
-
-        /* Set the baud rate */
-        __raw_writel(div, BCM2708_UART_IBRD);
-        __raw_writel(frac, BCM2708_UART_FBRD);
-
-        /* Set the UART to 8n1, FIFO enabled */
-        __raw_writel(UART01x_LCRH_WLEN_8 | UART01x_LCRH_FEN, BCM2708_UART_LCRH);
-
-        /* Enable the UART */
-        __raw_writel(UART01x_CR_UARTEN | UART011_CR_TXE | UART011_CR_RXE,
-            BCM2708_UART_CR);
-}
-
-/*
- * nothing to do
- */
-#define arch_decomp_wdog()
-
-```
-
-
 **ARCH_BCM2835**
 
 kconfig
@@ -210,6 +134,96 @@ ENDPROC(putc)
                 .endm
 
 ```
+
+**ARCH_BCM2708**
+
+kconfig
+```
+# CONFIG_DEBUG_LL is not set
+CONFIG_DEBUG_LL_INCLUDE="mach/debug-macro.S"
+CONFIG_UNCOMPRESS_INCLUDE="mach/uncompress.h"
+```
+
+[arch/arm/mach-bcm2708/include/mach/uncompress.h](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/mach-bcm2708/include/mach/uncompress.h)
+```c
+#include <linux/io.h>
+#include <linux/amba/serial.h>
+#include <mach/hardware.h>
+
+#define UART_BAUD 115200
+
+#define BCM2708_UART_DR   __io(UART0_BASE + UART01x_DR)
+#define BCM2708_UART_FR   __io(UART0_BASE + UART01x_FR)
+#define BCM2708_UART_IBRD __io(UART0_BASE + UART011_IBRD)
+#define BCM2708_UART_FBRD __io(UART0_BASE + UART011_FBRD)
+#define BCM2708_UART_LCRH __io(UART0_BASE + UART011_LCRH)
+#define BCM2708_UART_CR   __io(UART0_BASE + UART011_CR)
+
+/*
+ * This does not append a newline
+ */
+static inline void putc(int c)
+{
+        while (__raw_readl(BCM2708_UART_FR) & UART01x_FR_TXFF)
+          barrier();
+
+        __raw_writel(c, BCM2708_UART_DR);
+}
+
+static inline void flush(void)
+{
+        int fr;
+
+        do {
+          fr = __raw_readl(BCM2708_UART_FR);
+          barrier();
+        } while ((fr & (UART011_FR_TXFE | UART01x_FR_BUSY)) != UART011_FR_TXFE);
+}
+
+static inline void arch_decomp_setup(void)
+{
+        int temp, div, rem, frac;
+
+        temp = 16 * UART_BAUD;
+        div = UART0_CLOCK / temp;
+        rem = UART0_CLOCK % temp;
+        temp = (8 * rem) / UART_BAUD;
+        frac = (temp >> 1) + (temp & 1);
+
+        /* Make sure the UART is disabled before we start */
+        __raw_writel(0, BCM2708_UART_CR);
+
+        /* Set the baud rate */
+        __raw_writel(div, BCM2708_UART_IBRD);
+        __raw_writel(frac, BCM2708_UART_FBRD);
+
+        /* Set the UART to 8n1, FIFO enabled */
+        __raw_writel(UART01x_LCRH_WLEN_8 | UART01x_LCRH_FEN, BCM2708_UART_LCRH);
+
+        /* Enable the UART */
+        __raw_writel(UART01x_CR_UARTEN | UART011_CR_TXE | UART011_CR_RXE,
+            BCM2708_UART_CR);
+}
+
+/*
+ * nothing to do
+ */
+#define arch_decomp_wdog()
+
+```
+
+[arch/arm/mach-bcm2708/include/mach/debug-macro.S](https://github.com/raspberrypi/linux/blob/rpi-4.2.y/arch/arm/mach-bcm2708/include/mach/debug-macro.S)
+```
+#include <mach/platform.h>
+
+		.macro	addruart, rp, rv, tmp
+		ldr	\rp, =UART0_BASE
+		ldr	\rv, =IO_ADDRESS(UART0_BASE)
+		.endm
+
+#include <debug/pl01x.S>
+```
+
 
 #### early_print()
 
