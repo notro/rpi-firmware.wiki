@@ -5,6 +5,16 @@ Over and over again, I have to look up the kernel startup process. So I wrote do
 ```text
 start_kernel
 |
+|--> smp_setup_processor_id
+|    |
+|    `--> printk(KERN_INFO "Booting Linux on physical CPU 0x%x\n", mpidr);
+|
+|--> cgroup_init_early
+|    |
+|    `--> printk(KERN_ERR "cgroup: Subsys %s id == %d\n",
+|
+|--> pr_notice("%s", linux_banner);
+|
 |--> setup_arch
 |    |
 |    |--> setup_machine_fdt
