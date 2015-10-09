@@ -19,11 +19,7 @@ start_kernel
 |    |
 |    |--> setup_processor
 |    |    |
-|    |    |--> printk("CPU: %s [%08x] revision %d (ARMv%s), cr=%08lx\n",
-|    |    |
-|    |    `--> cacheid_init
-|    |         |
-|    |         `--> printk("CPU: %s data cache, %s instruction cache\n",
+|    |    `--> printk("CPU: %s [%08x] revision %d (ARMv%s), cr=%08lx\n",
 |    |
 |    |--> setup_machine_fdt
 |    |    |
