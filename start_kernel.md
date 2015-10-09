@@ -17,6 +17,14 @@ start_kernel
 |
 |--> setup_arch
 |    |
+|    |--> setup_processor
+|    |    |
+|    |    |--> printk("CPU: %s [%08x] revision %d (ARMv%s), cr=%08lx\n",
+|    |    |
+|    |    `--> cacheid_init
+|    |         |
+|    |         `--> printk("CPU: %s data cache, %s instruction cache\n",
+|    |
 |    |--> setup_machine_fdt
 |    |    |
 |    |    `--> pr_info("Machine: %s, model: %s\n", mdesc_best->name, model);
